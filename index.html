@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khashayar Amir Hosseini · Engineer</title>
+<meta name="description" content="MSc Cyber-Physical Systems engineer working at the intersection of control, machine learning, and physics-based modelling. Arnhem, Netherlands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/[email protected]/iconfont/tabler-icons.min.css">
+<style>
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f4ef;
+  --bg-tertiary: #faf9f5;
+  --bg-info: #e6f1fb;
+  --text-primary: #1a1a1a;
+  --text-secondary: #5f5e5a;
+  --text-tertiary: #888780;
+  --text-info: #0c447c;
+  --border-tertiary: rgba(0,0,0,0.08);
+  --border-secondary: rgba(0,0,0,0.18);
+  --accent-blue: #185fa5;
+  --accent-teal: #1d9e75;
+  --accent-coral: #d85a30;
+  --accent-amber: #ba7517;
+  --accent-purple: #534ab7;
+  --accent-pink: #993556;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #232322;
+    --bg-tertiary: #1a1a1a;
+    --bg-info: #042c53;
+    --text-primary: #f0efe9;
+    --text-secondary: #b4b2a9;
+    --text-tertiary: #888780;
+    --text-info: #b5d4f4;
+    --border-tertiary: rgba(255,255,255,0.1);
+    --border-secondary: rgba(255,255,255,0.22);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 920px; margin: 0 auto; padding: 0 1.25rem; }
+.nav {
+  display: flex; gap: 20px; flex-wrap: wrap; align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 0.5px solid var(--border-tertiary);
+  position: sticky; top: 0; background: rgba(250, 249, 245, 0.85);
+  z-index: 10; font-size: 13px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+@media (prefers-color-scheme: dark) { .nav { background: rgba(26,26,26,0.85); } }
+.nav-inner { max-width: 920px; margin: 0 auto; width: 100%; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.nav a { color: var(--text-secondary); text-decoration: none; transition: color 0.15s; }
+.nav a:hover { color: var(--text-primary); }
+.nav-name { font-weight: 500; color: var(--text-primary); margin-right: auto; display: flex; align-items: center; gap: 8px; }
+.nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-teal); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.85); } }
+
+section { padding: 4rem 0; border-bottom: 0.5px solid var(--border-tertiary); position: relative; }
+section:last-child { border-bottom: 0; }
+.eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 0.75rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+.h-display { font-size: 42px; font-weight: 500; line-height: 1.12; margin: 0 0 1rem; letter-spacing: -0.025em; }
+.h-section { font-size: 26px; font-weight: 500; margin: 0 0 1.5rem; letter-spacing: -0.015em; }
+.lead { font-size: 17px; color: var(--text-secondary); max-width: 60ch; margin: 0 0 1.5rem; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: var(--radius-md); font-size: 14px; font-weight: 500; cursor: pointer; border: 0.5px solid var(--border-secondary); background: transparent; color: var(--text-primary); text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--bg-info); color: var(--text-info); border-color: transparent; }
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1.5rem; }
+.chip { display: inline-block; padding: 5px 11px; font-size: 12px; border-radius: 999px; background: var(--bg-secondary); color: var(--text-secondary); margin: 3px 2px; transition: all 0.15s; }
+.chip:hover { background: var(--bg-info); color: var(--text-info); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.metric { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 1rem 1.1rem; transition: transform 0.2s; }
+.metric:hover { transform: translateY(-2px); }
+.metric-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.metric-num { font-size: 26px; font-weight: 500; letter-spacing: -0.01em; color: var(--text-info); }
+.metric-lbl { font-size: 12px; color: var(--text-secondary); margin-top: 4px; line-height: 1.4; }
+.proj-card { background: var(--bg-primary); border: 0.5px solid var(--border-tertiary); border-radius: var(--radius-lg); padding: 1.25rem; display: flex; flex-direction: column; gap: 8px; transition: all 0.2s; position: relative; overflow: hidden; }
+.proj-card:hover { border-color: var(--border-secondary); transform: translateY(-2px); }
+.proj-card::before { content: ''; position: absolute; left: 0; top: 0; width: 3px; height: 100%; background: var(--accent, var(--accent-blue)); opacity: 0.8; }
+.proj-title { font-size: 16px; font-weight: 500; margin: 0; display: flex; align-items: center; gap: 8px; }
+.proj-meta { font-size: 12px; color: var(--text-secondary); margin: 0; }
+.proj-desc { font-size: 14px; color: var(--text-primary); margin: 4px 0 0; }
+.proj-result { font-size: 13px; color: var(--text-info); margin: 6px 0 0; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.skill-block { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 1rem 1.1rem; transition: transform 0.2s; }
+.skill-block:hover { transform: translateY(-2px); }
+.skill-block h4 { font-size: 12px; font-weight: 500; margin: 0 0 10px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; display: flex; align-items: center; gap: 6px; }
+.skill-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.hobby { display: flex; gap: 18px; align-items: flex-start; padding: 1.25rem; background: var(--bg-primary); border: 0.5px solid var(--border-tertiary); border-radius: var(--radius-lg); margin-bottom: 14px; transition: transform 0.2s; }
+.hobby:hover { transform: translateY(-2px); }
+.hobby-icon { width: 64px; height: 64px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.hobby-text h4 { font-size: 17px; font-weight: 500; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hobby-text h4 .yr { font-size: 11px; color: var(--text-secondary); font-weight: 400; }
+.hobby-text .meta { font-size: 12px; color: var(--text-secondary); margin: 0 0 8px; }
+.hobby-text p { font-size: 14px; color: var(--text-secondary); margin: 0; line-height: 1.6; }
+.hero-card { background: var(--bg-secondary); border-radius: var(--radius-lg); padding: 1.5rem; }
+.role-pill { font-size: 12px; padding: 5px 12px; border-radius: 999px; background: var(--bg-info); color: var(--text-info); font-weight: 500; display: inline-block; margin: 2px; }
+.hero { padding-top: 5rem; padding-bottom: 5rem; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; pointer-events: none; opacity: 0.5; }
+.hero-inner { position: relative; z-index: 1; }
+.viz-card { background: var(--bg-secondary); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.5rem; }
+.viz-card h3 { font-size: 16px; font-weight: 500; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+.viz-card .caption { font-size: 13px; color: var(--text-secondary); margin: 0 0 1rem; }
+.replay-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-md); font-size: 12px; font-weight: 500; border: 0.5px solid var(--border-secondary); background: var(--bg-primary); color: var(--text-primary); cursor: pointer; margin-bottom: 10px; transition: transform 0.15s; }
+.replay-btn:hover { transform: translateY(-1px); }
+.contact-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.foot { font-size: 12px; color: var(--text-tertiary); margin-top: 2.5rem; }
+i.ti { line-height: 1; }
+@media (max-width: 600px) {
+  .h-display { font-size: 30px; }
+  .h-section { font-size: 22px; }
+  .hero { padding-top: 3rem; padding-bottom: 3rem; }
+  section { padding: 3rem 0; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-name"><span class="nav-dot"></span>Khashayar Amir Hosseini</span>
+    <a href="#about">About</a>
+    <a href="#thesis">Thesis</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#life">Life</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section id="hero" class="hero">
+  <div class="container">
+    <div class="hero-bg">
+      <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="400" fill="url(#grid)"/>
+        <path d="M 0 280 Q 200 280 400 200 T 800 120" stroke="#378ADD" stroke-width="1.5" fill="none" stroke-opacity="0.35" stroke-dasharray="4 4">
+          <animate attributeName="stroke-dashoffset" from="0" to="-16" dur="2s" repeatCount="indefinite"/>
+        </path>
+        <path d="M 0 320 Q 250 320 500 320 T 800 320" stroke="#1D9E75" stroke-width="1.5" fill="none" stroke-opacity="0.3" stroke-dasharray="4 4">
+          <animate attributeName="stroke-dashoffset" from="0" to="-16" dur="2.5s" repeatCount="indefinite"/>
+        </path>
+        <path d="M 0 240 Q 300 240 600 180 T 800 100" stroke="#D85A30" stroke-width="1.5" fill="none" stroke-opacity="0.3" stroke-dasharray="4 4">
+          <animate attributeName="stroke-dashoffset" from="0" to="-16" dur="3s" repeatCount="indefinite"/>
+        </path>
+      </svg>
+    </div>
+    <div class="hero-inner">
+      <div class="eyebrow"><i class="ti ti-map-pin" aria-hidden="true"></i> Arnhem · Netherlands</div>
+      <h1 class="h-display">Hi, I'm Khashayar.<br/>I build models where physics, control,<br/>and machine learning meet.</h1>
+      <p class="lead">Recent MSc graduate in Cyber-Physical Systems from HAN University. I work across the full stack from first-principles modelling and Simulink simulation to PyTorch deep learning and embedded control.</p>
+      <div class="btn-row">
+        <a href="#thesis" class="btn btn-primary"><i class="ti ti-microscope" aria-hidden="true"></i> Read about my thesis</a>
+        <a href="#contact" class="btn"><i class="ti ti-message-circle" aria-hidden="true"></i> Get in touch</a>
+        <a href="cv.pdf" class="btn"><i class="ti ti-download" aria-hidden="true"></i> Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="eyebrow"><i class="ti ti-user" aria-hidden="true"></i> About</div>
+    <h2 class="h-section">A bit about me</h2>
+    <div class="grid-2">
+      <div>
+        <p style="font-size: 15px; margin: 0 0 1rem;">I grew up in Tehran and studied mechanical engineering before moving to the Netherlands in 2024 for an MSc in Cyber-Physical Systems at HAN University in Arnhem.</p>
+        <p style="font-size: 15px; margin: 0 0 1rem;">What pulls me to engineering is the moment a model lines up with the real world. Watching a SCARA arm settle on its target with the feedforward term you derived, or seeing a network learn lane changes you can verify against actual road geometry, that is the part I love.</p>
+        <p style="font-size: 15px; margin: 0;">Outside work I play basketball every week, chess every morning, and the tanbour whenever life slows down enough. More on those below.</p>
+      </div>
+      <div class="hero-card">
+        <div class="eyebrow"><i class="ti ti-flag" aria-hidden="true"></i> Currently</div>
+        <p style="font-size: 14px; margin: 0 0 1.25rem;">Defending my MSc thesis on AI-driven trajectory prediction for adaptive cruise control. Looking for my first full-time engineering role in the Netherlands.</p>
+        <div class="eyebrow" style="margin-top: 1rem;"><i class="ti ti-target" aria-hidden="true"></i> Looking for roles in</div>
+        <div>
+          <span class="role-pill">Control engineering</span>
+          <span class="role-pill">ML for physical systems</span>
+          <span class="role-pill">Digital twins</span>
+          <span class="role-pill">ADAS / vehicle controls</span>
+          <span class="role-pill">Simulation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="thesis">
+  <div class="container">
+    <div class="eyebrow"><i class="ti ti-microscope" aria-hidden="true"></i> Master's thesis · HAN University · 2026</div>
+    <h2 class="h-section">AI-driven behaviour and trajectory prediction for adaptive cruise control</h2>
+    <p class="lead">A multi-task deep learning model that predicts lane-change intention and future trajectory of surrounding vehicles up to 7 seconds before the manoeuvre. Built within the HUBRIS project on human-like in-vehicle automation.</p>
+
+    <div class="grid-3" style="margin: 1.75rem 0 2rem;">
+      <div class="metric">
+        <div class="metric-head"><i class="ti ti-target-arrow" style="font-size:18px; color: var(--text-info);" aria-hidden="true"></i><div class="metric-num">97.6%</div></div>
+        <div class="metric-lbl">Lane-change classification accuracy</div>
+      </div>
+      <div class="metric">
+        <div class="metric-head"><i class="ti ti-ruler" style="font-size:18px; color: var(--text-info);" aria-hidden="true"></i><div class="metric-num">0.54 m</div></div>
+        <div class="metric-lbl">Avg. displacement error at 1s</div>
+      </div>
+      <div class="metric">
+        <div class="metric-head"><i class="ti ti-clock-hour-4" style="font-size:18px; color: var(--text-info);" aria-hidden="true"></i><div class="metric-num">7s</div></div>
+        <div class="metric-lbl">Anticipation horizon before crossing</div>
+      </div>
+      <div class="metric">
+        <div class="metric-head"><i class="ti ti-database" style="font-size:18px; color: var(--text-info);" aria-hidden="true"></i><div class="metric-num">100k+</div></div>
+        <div class="metric-lbl">Vehicle tracks processed</div>
+      </div>
+    </div>
+
+    <div class="viz-card">
+      <h3><i class="ti ti-car" aria-hidden="true"></i> The problem, animated</h3>
+      <p class="caption">A surrounding vehicle decides to change lanes. The model has to detect intention from kinematics alone and predict the trajectory before the manoeuvre completes. Watch the merging vehicle (orange) cross into the ego lane.</p>
+      <button class="replay-btn" onclick="replayLane()"><i class="ti ti-refresh" aria-hidden="true"></i> Replay</button>
+      <svg id="laneAnim" viewBox="0 0 600 200" style="width:100%; height:auto; display:block;" aria-label="Animation of a vehicle changing lanes">
+        <rect x="0" y="40" width="600" height="60" fill="currentColor" fill-opacity="0.04"/>
+        <rect x="0" y="100" width="600" height="60" fill="currentColor" fill-opacity="0.06"/>
+        <line x1="0" y1="40" x2="600" y2="40" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+        <line x1="0" y1="160" x2="600" y2="160" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+        <g stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="10 14" stroke-width="1">
+          <line x1="0" y1="100" x2="600" y2="100"/>
+        </g>
+        <text x="20" y="35" font-size="11" font-family="Inter, sans-serif" fill="currentColor" fill-opacity="0.5">target lane</text>
+        <text x="20" y="155" font-size="11" font-family="Inter, sans-serif" fill="currentColor" fill-opacity="0.5">origin lane</text>
+        <g id="egoCar">
+          <rect x="-20" y="-9" width="40" height="18" rx="3" fill="#185FA5"/>
+          <rect x="-15" y="-6" width="10" height="12" rx="1" fill="#85B7EB" opacity="0.7"/>
+          <animateTransform id="egoTrans" attributeName="transform" type="translate" from="50 130" to="650 130" dur="6s" repeatCount="indefinite"/>
+        </g>
+        <g id="predTrail" stroke="#D85A30" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="3 3" fill="none">
+          <path d="M 0 130 Q 250 130 300 100 T 600 70"/>
+        </g>
+        <g id="mergeCar">
+          <rect x="-20" y="-9" width="40" height="18" rx="3" fill="#D85A30"/>
+          <rect x="-15" y="-6" width="10" height="12" rx="1" fill="#FAC775" opacity="0.8"/>
+          <animateMotion id="mergeMotion" dur="6s" repeatCount="indefinite" path="M 0 130 Q 250 130 300 100 T 600 70"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="viz-card">
+      <h3><i class="ti ti-chart-line" aria-hidden="true"></i> How early can the model see a lane change coming?</h3>
+      <p class="caption">Lane-change recall stays above 0.97 up to 3 seconds before the crossing; false-alarm rate stays below 0.02 throughout the full 7-second window. The operationally critical chart for ACC deployment.</p>
+      <svg viewBox="0 0 600 250" role="img" aria-label="Recall and false-alarm rate vs anticipation horizon" style="width:100%; height:auto; display:block;">
+        <line x1="60" y1="30" x2="60" y2="210" stroke="currentColor" stroke-opacity="0.2" stroke-width="0.5"/>
+        <line x1="60" y1="210" x2="570" y2="210" stroke="currentColor" stroke-opacity="0.2" stroke-width="0.5"/>
+        <g font-family="Inter, sans-serif" font-size="11" fill="currentColor" fill-opacity="0.55">
+          <text x="55" y="35" text-anchor="end">1.0</text>
+          <text x="55" y="80" text-anchor="end">0.75</text>
+          <text x="55" y="125" text-anchor="end">0.5</text>
+          <text x="55" y="170" text-anchor="end">0.25</text>
+          <text x="55" y="215" text-anchor="end">0</text>
+          <text x="60" y="232" text-anchor="middle">0</text>
+          <text x="133" y="232" text-anchor="middle">1</text>
+          <text x="206" y="232" text-anchor="middle">2</text>
+          <text x="279" y="232" text-anchor="middle">3</text>
+          <text x="352" y="232" text-anchor="middle">4</text>
+          <text x="425" y="232" text-anchor="middle">5</text>
+          <text x="498" y="232" text-anchor="middle">6</text>
+          <text x="570" y="232" text-anchor="middle">7</text>
+          <text x="315" y="248" text-anchor="middle" font-size="11" fill-opacity="0.7">seconds before lane crossing</text>
+        </g>
+        <line x1="60" y1="35" x2="280" y2="38" stroke="#378ADD" stroke-width="2.5" fill="none"/>
+        <line x1="280" y1="38" x2="425" y2="49" stroke="#378ADD" stroke-width="2.5" fill="none"/>
+        <line x1="425" y1="49" x2="570" y2="64" stroke="#378ADD" stroke-width="2.5" fill="none"/>
+        <g fill="#378ADD">
+          <circle cx="60" cy="35" r="3.5"/><circle cx="133" cy="35" r="3.5"/><circle cx="206" cy="36" r="3.5"/>
+          <circle cx="280" cy="38" r="3.5"/><circle cx="352" cy="42" r="3.5"/><circle cx="425" cy="49" r="3.5"/>
+          <circle cx="498" cy="55" r="3.5"/><circle cx="570" cy="64" r="3.5"/>
+        </g>
+        <line x1="60" y1="206" x2="570" y2="206" stroke="#D85A30" stroke-width="2" fill="none"/>
+        <g fill="#D85A30">
+          <circle cx="60" cy="206" r="2.5"/><circle cx="133" cy="206" r="2.5"/><circle cx="206" cy="206" r="2.5"/>
+          <circle cx="280" cy="206" r="2.5"/><circle cx="352" cy="206" r="2.5"/><circle cx="425" cy="206" r="2.5"/>
+          <circle cx="498" cy="206" r="2.5"/><circle cx="570" cy="206" r="2.5"/>
+        </g>
+        <g font-size="11" font-family="Inter, sans-serif">
+          <rect x="350" y="58" width="215" height="48" rx="6" fill="currentColor" fill-opacity="0.04"/>
+          <rect x="362" y="73" width="14" height="3" fill="#378ADD" rx="1"/>
+          <text x="382" y="78" fill="currentColor">Lane-change recall</text>
+          <rect x="362" y="91" width="14" height="3" fill="#D85A30" rx="1"/>
+          <text x="382" y="96" fill="currentColor">False-alarm rate</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="viz-card">
+      <h3><i class="ti ti-eye" aria-hidden="true"></i> What the model attends to over time</h3>
+      <p class="caption">A Graph Attention Network reweights neighbouring vehicles each frame. For lane changes, attention starts on PVH (front of the merge gap) and shifts toward HV (rear of target lane) as the crossing approaches. This mirrors classical gap-acceptance theory.</p>
+      <svg viewBox="0 0 600 220" role="img" aria-label="Attention weights for surrounding vehicles over the observation window" style="width:100%; height:auto; display:block;">
+        <line x1="60" y1="30" x2="60" y2="180" stroke="currentColor" stroke-opacity="0.2" stroke-width="0.5"/>
+        <line x1="60" y1="180" x2="570" y2="180" stroke="currentColor" stroke-opacity="0.2" stroke-width="0.5"/>
+        <g font-family="Inter, sans-serif" font-size="11" fill="currentColor" fill-opacity="0.55">
+          <text x="55" y="35" text-anchor="end">0.40</text>
+          <text x="55" y="80" text-anchor="end">0.34</text>
+          <text x="55" y="125" text-anchor="end">0.28</text>
+          <text x="55" y="180" text-anchor="end">0.22</text>
+          <text x="60" y="200" text-anchor="middle">-3</text>
+          <text x="230" y="200" text-anchor="middle">-2</text>
+          <text x="400" y="200" text-anchor="middle">-1</text>
+          <text x="570" y="200" text-anchor="middle">0</text>
+          <text x="315" y="215" text-anchor="middle" font-size="11" fill-opacity="0.7">seconds relative to lane crossing</text>
+        </g>
+        <path d="M 60 38 Q 230 55 400 88 T 570 60" stroke="#D85A30" stroke-width="2.5" fill="none"/>
+        <path d="M 60 100 Q 230 102 400 95 T 570 75" stroke="#1D9E75" stroke-width="2.5" fill="none"/>
+        <path d="M 60 140 Q 230 135 400 105 T 570 78" stroke="#378ADD" stroke-width="2.5" fill="none"/>
+        <path d="M 60 152 Q 230 145 400 138 T 570 130" stroke="#BA7517" stroke-width="2.5" fill="none"/>
+        <g font-size="11" font-family="Inter, sans-serif">
+          <rect x="60" y="35" width="160" height="66" rx="6" fill="currentColor" fill-opacity="0.04"/>
+          <rect x="70" y="48" width="14" height="3" fill="#D85A30" rx="1"/>
+          <text x="90" y="52" fill="currentColor">PVH (front of gap)</text>
+          <rect x="70" y="64" width="14" height="3" fill="#378ADD" rx="1"/>
+          <text x="90" y="68" fill="currentColor">HV (target-lane rear)</text>
+          <rect x="70" y="80" width="14" height="3" fill="#1D9E75" rx="1"/>
+          <text x="90" y="84" fill="currentColor">PVM (origin-lane front)</text>
+          <rect x="70" y="96" width="14" height="3" fill="#BA7517" rx="1"/>
+          <text x="90" y="100" fill="currentColor">TVM (origin-lane rear)</text>
+        </g>
+      </svg>
+    </div>
+
+    <h3 style="font-size: 15px; font-weight: 500; margin: 1.5rem 0 0.75rem; display: flex; align-items: center; gap: 8px;"><i class="ti ti-stack-2" aria-hidden="true"></i> Tech stack</h3>
+    <div class="skill-row">
+      <span class="chip">PyTorch</span>
+      <span class="chip">Graph Attention Network</span>
+      <span class="chip">BiLSTM</span>
+      <span class="chip">Multi-task learning</span>
+      <span class="chip">Kalman-RTS smoothing</span>
+      <span class="chip">highD + exiD datasets</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="eyebrow"><i class="ti ti-folder" aria-hidden="true"></i> Projects</div>
+    <h2 class="h-section">Selected engineering work</h2>
+    <div class="grid-2">
+      <div class="proj-card" style="--accent: var(--accent-teal);">
+        <p class="proj-title"><i class="ti ti-bolt" style="color: var(--accent-teal); font-size:18px;" aria-hidden="true"></i>Residential heat & electricity forecasting</p>
+        <p class="proj-meta">2025 · Python · XGBoost · CNN-GRU</p>
+        <p class="proj-desc">Time-series ML pipeline forecasting heat and electricity demand for 8 households using sensor and weather data.</p>
+        <p class="proj-result"><i class="ti ti-check" aria-hidden="true"></i>R² ≈ 0.91 for electricity, RMSE ≈ 0.39 kW for heat</p>
+      </div>
+      <div class="proj-card" style="--accent: var(--accent-coral);">
+        <p class="proj-title"><i class="ti ti-robot" style="color: var(--accent-coral); font-size:18px;" aria-hidden="true"></i>Autonomous rover with vision-based localisation</p>
+        <p class="proj-meta">2025 · Arduino · MATLAB/Simulink · Stateflow</p>
+        <p class="proj-desc">Webcam-guided rover with closed-loop PI control on encoder feedback, overhead-camera tracking, and Wi-Fi command execution.</p>
+        <p class="proj-result"><i class="ti ti-check" aria-hidden="true"></i>Sub-2 cm positioning accuracy on real hardware</p>
+      </div>
+      <div class="proj-card" style="--accent: var(--accent-purple);">
+        <p class="proj-title"><i class="ti ti-battery-3" style="color: var(--accent-purple); font-size:18px;" aria-hidden="true"></i>NMC battery ECM parameter estimation</p>
+        <p class="proj-meta">2025 · MATLAB · Curve fitting · Industry data</p>
+        <p class="proj-desc">Second-order Equivalent Circuit Model fitted to 3C test data under varying C-rates and temperatures.</p>
+        <p class="proj-result"><i class="ti ti-check" aria-hidden="true"></i>Voltage RMSE below 0.1 V (over 90% accuracy)</p>
+      </div>
+      <div class="proj-card" style="--accent: var(--accent-pink);">
+        <p class="proj-title"><i class="ti ti-tool" style="color: var(--accent-pink); font-size:18px;" aria-hidden="true"></i>SCARA robot control benchmarking</p>
+        <p class="proj-meta">2025 · MATLAB/Simulink · Euler-Lagrange · MPC</p>
+        <p class="proj-desc">Modelled a two-arm pick-and-place robot from first principles; compared PID, Feedforward-PID, and MPC on trajectory tracking.</p>
+        <p class="proj-result"><i class="ti ti-check" aria-hidden="true"></i>Feedforward-PID delivered fastest response, lowest overshoot</p>
+      </div>
+      <div class="proj-card" style="--accent: var(--accent-amber);">
+        <p class="proj-title"><i class="ti ti-wind" style="color: var(--accent-amber); font-size:18px;" aria-hidden="true"></i>OPIK design optimisation software</p>
+        <p class="proj-meta">2023-2024 · Research Assistant · Fluid Mechanics Lab</p>
+        <p class="proj-desc">Co-developed design-optimisation software combining classical optimisation with ML/DL surrogate models.</p>
+        <p class="proj-result"><i class="ti ti-map-pin" aria-hidden="true"></i>Shahid Beheshti University · Tehran</p>
+      </div>
+      <div class="proj-card" style="--accent: var(--accent-blue);">
+        <p class="proj-title"><i class="ti ti-brain" style="color: var(--accent-blue); font-size:18px;" aria-hidden="true"></i>CNN-based medical image classification</p>
+        <p class="proj-meta">2024 · TensorFlow · LeNet-5 · AlexNet</p>
+        <p class="proj-desc">Built and tuned CNN architectures for medical imaging benchmarks; hyperparameter search with GridSearchCV and Optuna.</p>
+        <p class="proj-result"><i class="ti ti-check" aria-hidden="true"></i>Coursework deep-learning project</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="eyebrow"><i class="ti ti-tools" aria-hidden="true"></i> Skills</div>
+    <h2 class="h-section">What I work with</h2>
+    <div class="grid-3">
+      <div class="skill-block">
+        <h4><i class="ti ti-adjustments" aria-hidden="true"></i> Control & Modelling</h4>
+        <div class="skill-row">
+          <span class="chip">MATLAB/Simulink</span><span class="chip">Stateflow</span>
+          <span class="chip">PID</span><span class="chip">MPC</span><span class="chip">Feedforward</span>
+          <span class="chip">State-space</span><span class="chip">Kalman/RTS</span>
+          <span class="chip">System ID</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h4><i class="ti ti-brain" aria-hidden="true"></i> Machine Learning</h4>
+        <div class="skill-row">
+          <span class="chip">PyTorch</span><span class="chip">TensorFlow</span>
+          <span class="chip">XGBoost</span><span class="chip">LSTM/BiLSTM</span>
+          <span class="chip">GAT</span><span class="chip">CNN-GRU</span>
+          <span class="chip">Optuna</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h4><i class="ti ti-code" aria-hidden="true"></i> Programming</h4>
+        <div class="skill-row">
+          <span class="chip">Python</span><span class="chip">NumPy/Pandas</span>
+          <span class="chip">scikit-learn</span><span class="chip">Git</span>
+          <span class="chip">Linux</span><span class="chip">Jupyter</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h4><i class="ti ti-atom" aria-hidden="true"></i> Physics & Engineering</h4>
+        <div class="skill-row">
+          <span class="chip">Thermodynamics</span><span class="chip">Fluid mechanics</span>
+          <span class="chip">Euler-Lagrange</span><span class="chip">Heat transfer</span>
+          <span class="chip">Battery ECM</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h4><i class="ti ti-cpu" aria-hidden="true"></i> Embedded & Tools</h4>
+        <div class="skill-row">
+          <span class="chip">Arduino</span><span class="chip">Encoder control</span>
+          <span class="chip">CV calibration</span><span class="chip">ANSYS</span>
+          <span class="chip">SolidWorks</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h4><i class="ti ti-message-language" aria-hidden="true"></i> Languages</h4>
+        <div class="skill-row">
+          <span class="chip">English (professional)</span>
+          <span class="chip">Persian (native)</span>
+          <span class="chip">Dutch (basic)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="life">
+  <div class="container">
+    <div class="eyebrow"><i class="ti ti-heart" aria-hidden="true"></i> Outside engineering</div>
+    <h2 class="h-section">Things I do when I'm not at a keyboard</h2>
+
+    <div style="margin-top: 1.5rem;">
+
+      <div class="hobby">
+        <div class="hobby-icon" style="background: #E6F1FB;">
+          <svg width="40" height="40" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="13" stroke="#185FA5" stroke-width="2" fill="#85B7EB"/>
+            <path d="M5 18 Q 18 8 31 18" stroke="#185FA5" stroke-width="1.5" fill="none"/>
+            <path d="M5 18 Q 18 28 31 18" stroke="#185FA5" stroke-width="1.5" fill="none"/>
+            <line x1="18" y1="5" x2="18" y2="31" stroke="#185FA5" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="hobby-text">
+          <h4>Basketball <span class="yr">· 11 years and counting</span></h4>
+          <p class="meta">Played since I was a kid in Tehran. Still play almost every week in Arnhem.</p>
+          <p>It's something I grew up with, and one of my safest places to clear my mind after a heavy workload. Whatever the week looked like, an hour on the court resets everything.</p>
+        </div>
+      </div>
+
+      <div class="hobby">
+        <div class="hobby-icon" style="background: #E1F5EE;">
+          <svg width="40" height="40" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="6" y="6" width="6" height="6" fill="#0F6E56"/>
+            <rect x="18" y="6" width="6" height="6" fill="#0F6E56"/>
+            <rect x="12" y="12" width="6" height="6" fill="#0F6E56"/>
+            <rect x="24" y="12" width="6" height="6" fill="#0F6E56"/>
+            <rect x="6" y="18" width="6" height="6" fill="#0F6E56"/>
+            <rect x="18" y="18" width="6" height="6" fill="#0F6E56"/>
+            <rect x="12" y="24" width="6" height="6" fill="#0F6E56"/>
+            <rect x="24" y="24" width="6" height="6" fill="#0F6E56"/>
+            <rect x="6" y="6" width="24" height="24" stroke="#085041" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="hobby-text">
+          <h4>Chess <span class="yr">· every morning</span></h4>
+          <p class="meta">A few games before breakfast, almost every day.</p>
+          <p>I use chess to wake up my mind before work. It's a good way to get my brain into gear before the real thinking starts. Plus there's something honest about chess that I appreciate, every move is just you and the position.</p>
+        </div>
+      </div>
+
+      <div class="hobby">
+        <div class="hobby-icon" style="background: #FAEEDA;">
+          <svg width="40" height="40" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <ellipse cx="18" cy="22" rx="9" ry="7" stroke="#854F0B" stroke-width="2" fill="#FAC775"/>
+            <path d="M18 15 L18 5" stroke="#854F0B" stroke-width="2.5"/>
+            <line x1="14" y1="7" x2="22" y2="7" stroke="#854F0B" stroke-width="1.2"/>
+            <line x1="14" y1="10" x2="22" y2="10" stroke="#854F0B" stroke-width="1.2"/>
+            <line x1="14" y1="13" x2="22" y2="13" stroke="#854F0B" stroke-width="1.2"/>
+            <circle cx="13" cy="22" r="0.8" fill="#854F0B"/>
+            <circle cx="23" cy="22" r="0.8" fill="#854F0B"/>
+          </svg>
+        </div>
+        <div class="hobby-text">
+          <h4>Tanbour <span class="yr">· Persian long-necked lute</span></h4>
+          <p class="meta">An ancient stringed instrument from western Iran.</p>
+          <p>I play whenever life slows down enough. It's meditative in a way nothing on a screen is, and it keeps me connected to where I'm from.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="eyebrow"><i class="ti ti-send" aria-hidden="true"></i> Get in touch</div>
+    <h2 class="h-section">Let's talk</h2>
+    <p class="lead">I'm based in Arnhem, eligible to work in the Netherlands, and available immediately. Drop me an email or send a message and I will get back to you within a day.</p>
+    <div class="contact-row" style="margin-top: 1rem;">
+      <a href="mailto:amirhosseini.kh@gmail.com" class="btn btn-primary"><i class="ti ti-mail" aria-hidden="true"></i> amirhosseini.kh@gmail.com</a>
+      <a href="https://github.com/Khashayaramirhosseini" target="_blank" rel="noopener" class="btn"><i class="ti ti-brand-github" aria-hidden="true"></i> GitHub</a>
+      <a href="cv.pdf" class="btn"><i class="ti ti-download" aria-hidden="true"></i> Download CV (PDF)</a>
+    </div>
+    <p class="foot">Designed and built by Khashayar · Arnhem · 2026</p>
+  </div>
+</section>
+
+<script>
+function replayLane(){
+  var ego = document.getElementById('egoTrans');
+  var merge = document.getElementById('mergeMotion');
+  if(ego && ego.beginElement) ego.beginElement();
+  if(merge && merge.beginElement) merge.beginElement();
+}
+</script>
+
+</body>
+</html>
